@@ -4,7 +4,7 @@ import "server-only";
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
 export const config = {
-  siteUrl: env("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3100",
+  siteUrl: env("NEXT_PUBLIC_SITE_URL") ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3100"),
   supabaseUrl: env("NEXT_PUBLIC_SUPABASE_URL"),
   supabaseServiceKey: env("SUPABASE_SERVICE_ROLE_KEY"),
   /** Conekta private key: key_… (test keys while the account is in sandbox) */
