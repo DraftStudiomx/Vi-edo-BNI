@@ -1,0 +1,55 @@
+.foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px 40px;
+  padding: 44px var(--gut) 28px;
+  --nexo-w: 110px;
+}
+.foot a {
+  color: #fff;
+}
+.contact {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.contact .display {
+  font-size: 24px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  justify-content: flex-end;
+}
+.links a {
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+.credit {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.9;
+}
+.creditLogo {
+  width: 104px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .foot {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .links {
+    justify-content: flex-start;
+  }
+}

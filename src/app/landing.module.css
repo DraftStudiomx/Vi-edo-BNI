@@ -1,0 +1,412 @@
+/* ---------- shared ---------- */
+.h2 {
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-bottom: 22px;
+}
+.lead {
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.45;
+  max-width: 40ch;
+  margin-bottom: 18px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.vintage {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+/* the red band at the foot of an almagre or ocre wall */
+.zocalo {
+  grid-column: 1 / -1;
+  height: clamp(36px, 5vw, 64px);
+  margin: clamp(56px, 7vw, 96px) calc(-1 * var(--gut)) 0;
+}
+
+/* ---------- la ventana: tall cantera window on the cal wall ---------- */
+.ventana {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(72px, 10vw, 140px) var(--gut);
+  background: var(--cal);
+}
+.ventanaPhoto {
+  aspect-ratio: 3 / 5;
+  max-height: 86svh;
+  width: 100%;
+  border: clamp(12px, 1.4vw, 20px) solid var(--cantera);
+  border-radius: 999px 999px 4px 4px;
+  box-shadow:
+    inset 0 0 0 2px var(--cantera-deep),
+    0 30px 50px -30px rgba(59, 42, 26, 0.55);
+}
+.ventanaText {
+  max-width: 620px;
+}
+.facts {
+  display: grid;
+  margin: 8px 0 30px;
+  border-top: 1px solid rgba(59, 42, 26, 0.3);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(59, 42, 26, 0.3);
+}
+.facts dt {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--almagre);
+  padding-top: 3px;
+}
+.countdown {
+  display: flex;
+  gap: clamp(14px, 3vw, 30px);
+  margin-bottom: 26px;
+}
+.countdown > div {
+  display: grid;
+  justify-items: start;
+}
+.countdown b {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1;
+  font-weight: 400;
+  color: var(--anil);
+}
+.countdown small {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-soft);
+}
+
+/* ---------- el programa: on the almagre wall ---------- */
+.programa {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding: clamp(72px, 10vw, 140px) var(--gut) 0;
+  background: var(--almagre);
+  color: var(--cal);
+}
+.program {
+  list-style: none;
+  max-width: 680px;
+}
+.program li {
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(239, 230, 210, 0.35);
+}
+.program li:last-child {
+  border-bottom: 1px solid rgba(239, 230, 210, 0.35);
+}
+.time {
+  white-space: nowrap;
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.1;
+  color: #f4cf8f;
+}
+.program h3 {
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.program p {
+  color: rgba(239, 230, 210, 0.88);
+  max-width: 48ch;
+}
+.programaPhoto {
+  position: sticky;
+  top: 100px;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border: clamp(10px, 1.2vw, 16px) solid var(--cantera);
+  border-radius: 999px 999px 4px 4px;
+  box-shadow: 0 30px 50px -30px rgba(40, 15, 5, 0.7);
+}
+
+/* ---------- muro de nichos ---------- */
+.nichos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+  padding: clamp(72px, 10vw, 140px) var(--gut);
+  background: var(--cal-deep);
+}
+.nichosTitle {
+  grid-column: 5 / 13;
+}
+.nicho {
+  position: relative;
+  border-radius: 999px 999px 4px 4px;
+  box-shadow: 0 0 0 clamp(8px, 1vw, 12px) var(--cal);
+}
+/* the niche is cut into the wall: its shadow falls inside, from the top */
+.nicho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 22px 26px -12px rgba(59, 42, 26, 0.55);
+  pointer-events: none;
+}
+.nichoA {
+  grid-column: 1 / 5;
+  grid-row: 1 / 3;
+  aspect-ratio: 3 / 5;
+}
+.includes {
+  grid-column: 5 / 10;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+  align-content: start;
+}
+.includes li {
+  padding-top: 14px;
+  border-top: 2px solid var(--almagre);
+}
+.includes h3 {
+  font-size: 23px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.includes p {
+  color: var(--tinta-soft);
+}
+.nichoB {
+  grid-column: 10 / 13;
+  aspect-ratio: 2 / 3;
+  margin-top: clamp(40px, 8vw, 120px);
+}
+
+/* ---------- Ganar Dando: a full guardapolvo ---------- */
+.bni {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(56px, 7vw, 96px) var(--gut);
+  --nexo-w: clamp(110px, 12vw, 170px);
+}
+.bni p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 54ch;
+}
+.bniTitle {
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+/* ---------- cómo llegar: the ocre wall ---------- */
+.llegar {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(72px, 10vw, 140px) var(--gut) 0;
+  background: var(--ocre);
+}
+.llegarPhoto {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border: clamp(10px, 1.2vw, 16px) solid var(--cantera);
+  border-radius: 999px 999px 4px 4px;
+  box-shadow: 0 30px 50px -30px rgba(70, 40, 5, 0.6);
+}
+.llegarText {
+  max-width: 560px;
+}
+.llegarText p + p {
+  max-width: 48ch;
+}
+
+/* ---------- preguntas ---------- */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(72px, 10vw, 140px) var(--gut);
+  background: var(--cal);
+}
+.faqList {
+  border-top: 1px solid rgba(59, 42, 26, 0.35);
+}
+.faqList details {
+  border-bottom: 1px solid rgba(59, 42, 26, 0.35);
+}
+.faqList summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 44px 20px 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.faqList summary::-webkit-details-marker {
+  display: none;
+}
+.faqList summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-right: 1.8px solid var(--almagre);
+  border-bottom: 1.8px solid var(--almagre);
+  translate: 0 -70%;
+  rotate: 45deg;
+  transition: rotate 0.4s var(--ease-out), translate 0.4s var(--ease-out);
+}
+.faqList details[open] summary::after {
+  rotate: 225deg;
+  translate: 0 -20%;
+}
+@media (hover: hover) {
+  .faqList summary:hover {
+    color: var(--almagre);
+  }
+}
+.faqList details p {
+  padding: 0 0 22px;
+  max-width: 62ch;
+  color: var(--tinta-soft);
+}
+
+/* ---------- cierre ---------- */
+.cierre {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  padding: clamp(72px, 10vw, 140px) var(--gut);
+  background: var(--almagre);
+}
+.cierrePhoto {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: 16 / 11;
+  width: 100%;
+  border: clamp(10px, 1.2vw, 16px) solid var(--cantera);
+  border-radius: 4px;
+}
+.cierreLabel {
+  grid-column: 2;
+  grid-row: 1;
+  margin-left: clamp(-120px, -8vw, -40px);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  rotate: 1.5deg;
+  padding: clamp(32px, 4vw, 48px);
+}
+.cierreTitle {
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.cierrePrice {
+  color: var(--tinta-soft);
+}
+.cierrePrice .display {
+  font-size: 30px;
+  color: var(--tinta);
+}
+.cierreLabel :global(.btn) {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 899px) {
+  .ventana,
+  .programa,
+  .llegar,
+  .faq,
+  .cierre,
+  .bni {
+    grid-template-columns: 1fr;
+  }
+  .ventanaPhoto {
+    aspect-ratio: 4 / 5;
+    width: min(100%, 420px);
+  }
+  .programaPhoto {
+    position: relative;
+    top: 0;
+    width: min(100%, 380px);
+    justify-self: center;
+  }
+  .nichos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nichosTitle,
+  .includes {
+    grid-column: 1 / -1;
+  }
+  .nichosTitle {
+    grid-row: 1;
+  }
+  .includes {
+    grid-row: 2;
+  }
+  .nichoA,
+  .nichoB {
+    grid-row: 3;
+    margin-top: 0;
+  }
+  .nichoA {
+    grid-column: 1;
+  }
+  .nichoB {
+    grid-column: 2;
+    aspect-ratio: 3 / 5;
+    margin-top: 48px;
+  }
+  .llegarPhoto {
+    width: min(100%, 380px);
+  }
+  .cierrePhoto,
+  .cierreLabel {
+    grid-column: 1;
+  }
+  .cierreLabel {
+    grid-row: 2;
+    margin: -60px 12px 0;
+  }
+}
+@media (max-width: 560px) {
+  .includes {
+    grid-template-columns: 1fr;
+  }
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

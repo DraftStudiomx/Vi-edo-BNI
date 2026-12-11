@@ -1,0 +1,249 @@
+/* ---------- shared: tile and label typography, sized in stage units ---------- */
+.hero {
+  --u: 1px;
+  position: relative;
+  background: var(--almagre);
+}
+
+.azulejo {
+  display: grid;
+  justify-items: center;
+  gap: calc(6 * var(--u));
+  text-align: center;
+  padding: calc(16 * var(--u)) calc(26 * var(--u)) calc(14 * var(--u));
+  border-width: calc(7 * var(--u));
+}
+.azSmall {
+  font-size: calc(12.5 * var(--u));
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.azName {
+  font-size: calc(54 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  padding-block: calc(4 * var(--u));
+  border-block: 1px solid currentColor;
+}
+
+.label {
+  display: grid;
+  gap: calc(8 * var(--u));
+  width: calc(330 * var(--u));
+  padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(24 * var(--u));
+  text-align: center;
+}
+.vintage {
+  display: flex;
+  justify-content: center;
+  gap: 0.6em;
+  font-size: calc(12.5 * var(--u));
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.date {
+  font-size: calc(38 * var(--u));
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.meta {
+  font-size: calc(16 * var(--u));
+  font-weight: 550;
+}
+.venue {
+  font-size: calc(15 * var(--u));
+  line-height: 1.4;
+  color: var(--tinta-soft);
+  padding-block: calc(10 * var(--u));
+  border-block: 1px solid rgba(59, 42, 26, 0.35);
+}
+.price {
+  font-size: calc(15 * var(--u));
+  color: var(--tinta-soft);
+}
+.price .display {
+  font-size: calc(30 * var(--u));
+  color: var(--tinta);
+  margin-right: 0.15em;
+}
+.buy {
+  width: 100%;
+  min-height: max(48px, calc(54 * var(--u)));
+  font-size: max(13px, calc(14 * var(--u)));
+}
+.pay {
+  font-size: max(12px, calc(12.5 * var(--u)));
+  color: var(--tinta-soft);
+}
+
+/* ---------- desktop: the callejón, walked by scrolling ---------- */
+.desk {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    height: 270vh;
+  }
+  .hero[data-still] {
+    height: auto;
+  }
+  .sticky {
+    position: sticky;
+    top: var(--header-h, 60px);
+    height: calc(100svh - var(--header-h, 60px));
+    overflow: hidden;
+  }
+  .mob {
+    display: none;
+  }
+  .desk {
+    display: block;
+    position: absolute;
+    inset: 0;
+    --sw: max(100vw, calc((100svh - var(--header-h, 60px)) * 1.6));
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+    transform-origin: 50% 52%;
+  }
+
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--sw);
+    aspect-ratio: 16 / 10;
+    margin-left: calc(var(--sw) / -2);
+    margin-top: calc(var(--sw) / -3.2);
+    transform-origin: 50% 51%;
+    container-type: inline-size;
+    will-change: transform;
+  }
+  .walls {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .signs {
+    --u: 0.0625cqw;
+    position: absolute;
+    inset: 0;
+    perspective: 120cqw;
+    perspective-origin: 50% 51%;
+  }
+
+  /* the tile sits flat on the almagre wall, receding toward the portón */
+  .leftWall {
+    position: absolute;
+    left: 5.5%;
+    top: 25%;
+    transform: rotateY(34deg);
+    transform-origin: left center;
+  }
+  /* the label hangs on the ocre wall */
+  .rightWall {
+    position: absolute;
+    right: 5%;
+    top: 15%;
+    transform: rotateY(-22deg);
+    transform-origin: right center;
+  }
+  .rightWall .label {
+    box-shadow:
+      0 1px 0 rgba(59, 42, 26, 0.08),
+      calc(-14 * var(--u)) calc(22 * var(--u)) calc(30 * var(--u)) calc(-10 * var(--u)) rgba(60, 30, 5, 0.45);
+  }
+  /* chapter logo painted on the left guardapolvo, following its slope */
+  .zocaloLogo {
+    position: absolute;
+    left: 4%;
+    top: 85%;
+    transform: skewY(-14.4deg);
+    transform-origin: left top;
+    --nexo-w: calc(110 * var(--u));
+  }
+
+  .caption {
+    position: absolute;
+    left: 50%;
+    bottom: 9%;
+    translate: -50% 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-size: clamp(22px, 2.2vw, 34px);
+    padding: 12px 26px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    box-shadow: 0 14px 30px -14px rgba(30, 20, 10, 0.6);
+  }
+}
+
+/* ---------- phones: the almagre wall straight on ---------- */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+.mob {
+  padding: 22px var(--gut) 0;
+  display: grid;
+  justify-items: center;
+}
+.mobTile {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+}
+.mobTile .azName {
+  font-size: clamp(34px, 10vw, 46px);
+}
+.mobDoor {
+  position: relative;
+  margin-top: -10px;
+  width: min(74vw, 340px);
+  aspect-ratio: 3 / 4;
+  border: 11px solid var(--cantera);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  justify-self: start;
+  margin-left: 2vw;
+  box-shadow: inset 0 0 0 2px var(--cantera-deep);
+}
+.mobDoor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+}
+.mobLabel {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: min(300px, 80vw);
+  margin-top: -150px;
+  rotate: -1.5deg;
+  gap: 6px;
+  padding: 24px 20px 18px;
+}
+.mobLabel .date {
+  font-size: 30px;
+}
+.mobZocalo {
+  width: calc(100% + 2 * var(--gut));
+  margin-top: 26px;
+  padding: 20px var(--gut) 16px;
+  display: flex;
+  justify-content: center;
+  --nexo-w: 84px;
+}
+}
